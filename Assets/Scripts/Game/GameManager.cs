@@ -19,12 +19,20 @@ public class GameManager : MonoBehaviour
 
     public string Nama { get; set; }
     public int Level { get; set; }
+    public float Time { get; set; }
+    public float TotalTime { get; set; }
+    public string BestName { get; set; }
+    public float BestTime { get; set; }
 
     [Serializable]
     public class StorageData
     {
         public string nama;
         public int level;
+        public float time;
+        public float totalTime;
+        public string bestName;
+        public float bestTime;
     }
 
     public void SaveStorageData()
@@ -32,6 +40,10 @@ public class GameManager : MonoBehaviour
         StorageData myData = new StorageData();
         myData.nama = Nama;
         myData.level = Level;
+        myData.time = Time;
+        myData.totalTime = TotalTime;
+        myData.bestName = BestName;
+        myData.bestTime = BestTime;
 
         string json = JsonUtility.ToJson(myData);
         File.WriteAllText(Application.dataPath + "/storage.json", json);
@@ -46,6 +58,10 @@ public class GameManager : MonoBehaviour
             StorageData myData = JsonUtility.FromJson<StorageData>(json);
             Nama = myData.nama;
             Level = myData.level;
+            Time = myData.time;
+            TotalTime = myData.totalTime;
+            BestName = myData.bestName;
+            BestTime = myData.bestTime;
         }
     }
 
