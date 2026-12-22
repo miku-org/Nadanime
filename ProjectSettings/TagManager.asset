@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ground
+  - Ball 1
+  - Ball 2
   layers:
   - Default
   - TransparentFX
