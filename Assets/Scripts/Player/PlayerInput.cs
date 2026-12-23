@@ -15,6 +15,8 @@ public class PlayerInput : MonoBehaviour
     private bool isDashing = false;
     private float dashSpeed = 20f;
     private float dashDuration = 0.2f;
+    private float dashCooldown = 2f;
+    private bool canDash = true;
 
     //public AudioClip walk_sfx;
     //private AudioSource audio_source;
@@ -45,7 +47,7 @@ public class PlayerInput : MonoBehaviour
         }
 
         if (playerActionMap.FindAction("Dash").WasPressedThisFrame()
-            && !isDashing && isGrounded)
+            && !isDashing && isGrounded && canDash)
         {
             StartCoroutine(Dash());
         }
@@ -99,6 +101,7 @@ public class PlayerInput : MonoBehaviour
     private System.Collections.IEnumerator Dash()
     {
         isDashing = true;
+        canDash = false;
 
         Vector3 cameraForward = cameraTransform.forward;
         Vector3 cameraRight = cameraTransform.right;
@@ -134,6 +137,10 @@ public class PlayerInput : MonoBehaviour
         }
 
         isDashing = false;
+
+        yield return new WaitForSeconds(dashCooldown);
+
+        canDash = true;
     }
 
     private void OnEnable()

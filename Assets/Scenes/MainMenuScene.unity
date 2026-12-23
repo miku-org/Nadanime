@@ -1395,7 +1395,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1637601671}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 545840414}
+        m_TargetAssemblyTypeName: MainMenuHandler, Assembly-CSharp
+        m_MethodName: Leaderboard
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1637601671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1615,6 +1627,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42c33c4f2ad768542ab11042024e242b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  PermanentFloors: []
+  IsFromWin: 0
 --- !u!1 &2003675882
 GameObject:
   m_ObjectHideFlags: 0
