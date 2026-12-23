@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,7 +7,9 @@ using UnityEngine.SceneManagement;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
+    public List<string> PermanentFloors = new List<string>();
     private bool isTimerRunning = false;
+    public bool IsFromWin = false;
 
     private void Awake()
     {
@@ -48,12 +51,12 @@ public class GameManager : MonoBehaviour
         myData.bestTime = BestTime;
 
         string json = JsonUtility.ToJson(myData);
-        File.WriteAllText(Application.dataPath + "/storage.json", json);
+        File.WriteAllText(Application.persistentDataPath + "/storage.json", json);
     }
 
     public void LoadStorageData()
     {
-        string path = Application.dataPath + "/storage.json";
+        string path = Application.persistentDataPath + "/storage.json";
         if (File.Exists(path))
         {
             string json = File.ReadAllText(path);
@@ -98,9 +101,11 @@ public class GameManager : MonoBehaviour
         Time = 0f;
         TotalTime = 0f;
 
+        PermanentFloors.Clear();
         StartTimer();
         SaveStorageData();
     }
+
 
     public void FinishLevel()
     {
@@ -109,15 +114,19 @@ public class GameManager : MonoBehaviour
         TotalTime += Time;
         Time = 0f;
 
-        if (Level < 3)
+        if (Level < 2)
         {
             Level++;
+
             SaveStorageData();
+
+            StartTimer();
 
             SceneManager.LoadScene("Level" + Level + "Scene");
         }
         else
         {
+            SaveStorageData();
             FinishGame();
         }
     }
@@ -132,8 +141,24 @@ public class GameManager : MonoBehaviour
 
         Level = 0;
 
+        IsFromWin = true;
+
         SaveStorageData();
 
         SceneManager.LoadScene("LeaderboardScene");
+    }
+
+    // Level 2
+    public void SavePermanentFloor(string floorName)
+    {
+        if (!PermanentFloors.Contains(floorName))
+        {
+            PermanentFloors.Add(floorName);
+        }
+    }
+
+    public bool IsFloorPermanent(string floorName)
+    {
+        return PermanentFloors.Contains(floorName);
     }
 }

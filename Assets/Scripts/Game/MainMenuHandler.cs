@@ -9,13 +9,9 @@ public class MainMenuHandler : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        nameInput.onValueChanged.AddListener(SaveName);
-    }
+        GameManager.instance.LoadStorageData();
 
-    void SaveName(string value)
-    {
-        GameManager.instance.Nama = value;
-        GameManager.instance.SaveStorageData();
+        nameInput.SetTextWithoutNotify(GameManager.instance.Nama);
     }
 
     public void NewGame()
@@ -30,28 +26,29 @@ public class MainMenuHandler : MonoBehaviour
     {
         GameManager.instance.LoadStorageData();
 
-        GameManager.instance.StartTimer();
-
         if (GameManager.instance.Level == 1)
         {
+            GameManager.instance.StartTimer();
             SceneManager.LoadScene("Level1Scene");
         }
         else if (GameManager.instance.Level == 2)
         {
+            GameManager.instance.StartTimer();
             SceneManager.LoadScene("Level2Scene");
-        }
-        else if (GameManager.instance.Level == 3)
-        {
-            SceneManager.LoadScene("Level3Scene");
         }
         else
         {
+            GameManager.instance.IsFromWin = false;
+            GameManager.instance.NewGame();
+
             SceneManager.LoadScene("Level1Scene");
         }
     }
 
     public void Leaderboard()
     {
+        GameManager.instance.IsFromWin = false;
+
         SceneManager.LoadScene("LeaderboardScene");
     }
 

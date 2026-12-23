@@ -7,6 +7,7 @@ TagManager:
   - Ground
   - Ball 1
   - Ball 2
+  - Floor
   layers:
   - Default
   - TransparentFX
