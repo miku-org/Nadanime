@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Camera : MonoBehaviour
+public class StoneBall : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -11,6 +11,9 @@ public class Camera : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (transform.position.y < 1)
+        {
+            Destroy(gameObject);
+        }
     }
 }
