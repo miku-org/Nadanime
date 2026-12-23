@@ -1,10 +1,12 @@
 using System;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
+    private bool isTimerRunning = false;
 
     private void Awake()
     {
@@ -74,6 +76,64 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (isTimerRunning)
+        {
+            Time += UnityEngine.Time.deltaTime;
+        }
+    }
+
+    public void StartTimer()
+    {
+        isTimerRunning = true;
+    }
+
+    public void StopTimer()
+    {
+        isTimerRunning = false;
+    }
+
+    public void NewGame()
+    {
+        Level = 1;
+        Time = 0f;
+        TotalTime = 0f;
+
+        StartTimer();
+        SaveStorageData();
+    }
+
+    public void FinishLevel()
+    {
+        StopTimer();
+
+        TotalTime += Time;
+        Time = 0f;
+
+        if (Level < 3)
+        {
+            Level++;
+            SaveStorageData();
+
+            SceneManager.LoadScene("Level" + Level + "Scene");
+        }
+        else
+        {
+            FinishGame();
+        }
+    }
+
+    void FinishGame()
+    {
+        if (BestTime <= 0f || TotalTime < BestTime)
+        {
+            BestTime = TotalTime;
+            BestName = Nama;
+        }
+
+        Level = 0;
+
+        SaveStorageData();
+
+        SceneManager.LoadScene("LeaderboardScene");
     }
 }

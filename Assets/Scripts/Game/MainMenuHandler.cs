@@ -20,15 +20,18 @@ public class MainMenuHandler : MonoBehaviour
 
     public void NewGame()
     {
-        SceneManager.LoadScene("Level1Scene");
-        GameManager.instance.Level = 1;
         GameManager.instance.Nama = nameInput.text;
-        GameManager.instance.SaveStorageData();
+        GameManager.instance.NewGame();
+        SceneManager.LoadScene("Level1Scene");
     }
+
 
     public void ContinueGame()
     {
         GameManager.instance.LoadStorageData();
+
+        GameManager.instance.StartTimer();
+
         if (GameManager.instance.Level == 1)
         {
             SceneManager.LoadScene("Level1Scene");

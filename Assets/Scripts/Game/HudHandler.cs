@@ -14,7 +14,6 @@ public class HudHandler : MonoBehaviour
 
     void Update()
     {
-        GameManager.instance.Time += Time.deltaTime;
         UpdateTimerDisplay();
     }
 
