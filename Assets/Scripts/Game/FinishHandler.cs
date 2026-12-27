@@ -24,6 +24,7 @@ public class FinishHandler : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             isFinished = true;
+            SoundEffects.PlayFinish();
 
             GameManager.instance.FinishLevel();
         }

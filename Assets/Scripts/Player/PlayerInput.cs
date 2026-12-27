@@ -44,12 +44,14 @@ public class PlayerInput : MonoBehaviour
         {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             isGrounded = false;
+            SoundEffects.PlayJump();
         }
 
         if (playerActionMap.FindAction("Dash").WasPressedThisFrame()
             && !isDashing && isGrounded && canDash)
         {
             StartCoroutine(Dash());
+            SoundEffects.PlayDash();
         }
     }
 
