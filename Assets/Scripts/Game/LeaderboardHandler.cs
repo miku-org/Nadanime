@@ -48,7 +48,7 @@ public class LeaderboardHandler : MonoBehaviour
         else
         {
             bestNameText.text = "Belum ada yang terbaik";
-            bestTimeText.text = "Belum ada yang terbaik";
+            bestTimeText.text = "Jadilah yang pertama!";
         }
 
         GameManager.instance.IsFromWin = false;
